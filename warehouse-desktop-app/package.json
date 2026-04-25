@@ -1,0 +1,36 @@
+{
+  "name": "warehouse-desktop-app",
+  "version": "0.1.0",
+  "description": "Thai-first warehouse management desktop app (Electron shell)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist-portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.rnp.warehouse",
+    "productName": "RNP Warehouse",
+    "files": [
+      "main.js",
+      "package.json",
+      "../warehouse-mockup/**/*"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.2",
+    "electron-builder": "^24.13.3"
+  }
+}
